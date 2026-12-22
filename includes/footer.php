@@ -7,7 +7,7 @@ if (!isset($no_navbar)) { $no_navbar = false; }
 </main>
 <footer class="app-footer text-center small py-3">Online Exam System &ndash; Web Development practical project</footer>
 <?php endif; ?>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?= BASE_URL ?>/assets/js/bootstrap.bundle.min.js"></script>
 <script src="<?= BASE_URL ?>/assets/js/main.js"></script>
 <?php
 if (!empty($extra_scripts)) {

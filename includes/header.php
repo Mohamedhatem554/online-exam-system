@@ -15,7 +15,7 @@ $role = $_SESSION['user_role'] ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($page_title) ?> | Online Exam System</title>
-    <link href="..\assets\css\bootstrap.min.css" rel="stylesheet">
+    <link href="<?= BASE_URL ?>\assets\css\bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet">
