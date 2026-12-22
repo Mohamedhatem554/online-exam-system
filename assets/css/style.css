@@ -1,0 +1,235 @@
+/* =============================================================
+   Online Exam System - custom styles (loaded after Bootstrap)
+   Colors: dark blue, white and light gray.
+   ============================================================= */
+
+:root {
+    --navy: #0f2a56;
+    --navy-dark: #0a1d3d;
+    --blue: #2457c5;
+    --blue-soft: #e8eefb;
+    --paper: #f3f5f9;
+    --line: #dbe1ea;
+    --ink: #1b2437;
+    --muted: #5d6b82;
+    --font-ui: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+
+/* ---------- Base ---------- */
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    line-height: 1.55;
+}
+h1, h2, h3, h4, .page-title, .question-text, .auth-brand, .score-percent, .stat-number {
+    font-family: var(--font-serif);
+}
+.page-title   { font-size: 1.9rem; font-weight: 700; color: var(--navy); }
+.section-title { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: .9rem; }
+a { color: var(--blue); }
+.text-muted { color: var(--muted) !important; }
+
+/* ---------- Bootstrap color overrides (use dark blue instead of default blue) ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--navy);
+    --bs-btn-border-color: var(--navy);
+    --bs-btn-hover-bg: var(--navy-dark);
+    --bs-btn-hover-border-color: var(--navy-dark);
+    --bs-btn-active-bg: var(--navy-dark);
+    --bs-btn-active-border-color: var(--navy-dark);
+    --bs-btn-disabled-bg: var(--navy);
+    --bs-btn-disabled-border-color: var(--navy);
+    --bs-btn-focus-shadow-rgb: 15, 42, 86;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--navy);
+    --bs-btn-border-color: var(--navy);
+    --bs-btn-hover-bg: var(--navy);
+    --bs-btn-hover-border-color: var(--navy);
+    --bs-btn-active-bg: var(--navy);
+    --bs-btn-active-border-color: var(--navy);
+    --bs-btn-disabled-color: var(--navy);
+    --bs-btn-disabled-border-color: var(--navy);
+    --bs-btn-focus-shadow-rgb: 15, 42, 86;
+}
+.form-check-input:checked {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 .2rem rgba(36, 87, 197, .18);
+}
+.progress { height: .8rem; background: var(--line); }
+.progress-bar { background: var(--navy); }
+
+/* ---------- Cards and tables ---------- */
+.card {
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    box-shadow: none;
+}
+.table > :not(caption) > * > * { padding: .8rem 1rem; }
+.table thead th {
+    background: var(--paper);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: .9rem;
+    border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Navigation bar ---------- */
+.app-navbar { background: var(--navy); }
+.app-navbar .navbar-brand { font-family: var(--font-serif); font-weight: 700; letter-spacing: .01em; }
+.app-navbar .nav-link { color: rgba(255, 255, 255, .72); border-bottom: 2px solid transparent; }
+.app-navbar .nav-link:hover { color: #fff; }
+.app-navbar .nav-link.active { color: #fff; border-bottom-color: #fff; }
+.app-navbar .navbar-text { color: rgba(255, 255, 255, .72); }
+.app-footer { color: var(--muted); border-top: 1px solid var(--line); }
+/* Keep the footer at the bottom of the window on short pages */
+.app-body { min-height: 100vh; display: flex; flex-direction: column; }
+.app-body > main { flex: 1 0 auto; width: 100%; }
+
+/* ---------- Login and register ---------- */
+.auth-side {
+    background: var(--navy);
+    color: #fff;
+    padding: 4rem;
+    align-items: center;
+}
+.auth-side > div { max-width: 26rem; }
+.auth-brand { font-size: 1.3rem; font-weight: 700; margin-bottom: 3rem; }
+.auth-side h1 { font-size: 2.4rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+.auth-side p { color: rgba(255, 255, 255, .78); font-size: 1.05rem; }
+.auth-brand-mobile { font-family: var(--font-serif); font-weight: 700; font-size: 1.3rem; color: var(--navy); }
+.auth-form-wrap { width: 100%; max-width: 24rem; }
+.auth-form-wrap h2 { font-weight: 700; color: var(--navy); }
+
+/* ---------- Student dashboard ---------- */
+.exam-facts { display: flex; gap: 1.25rem; color: var(--muted); font-size: .95rem; }
+.line-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 28rem;
+}
+
+/* ---------- Statistics (admin dashboard and result page) ---------- */
+.stat-number { font-size: 2.4rem; font-weight: 700; color: var(--navy); line-height: 1.1; }
+.stat-card .card-body { padding: 1.25rem 1.5rem; }
+.stat-tile { background: var(--paper); border-radius: .5rem; padding: 1rem .5rem; }
+.stat-tile .stat-number { font-size: 2rem; }
+.score-box { background: var(--blue-soft); border-radius: .6rem; padding: 1.5rem; }
+.score-percent { font-size: 3.6rem; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: .4rem; }
+
+/* ---------- Exam page ---------- */
+/* Dark bar that stays on screen while the student scrolls */
+.exam-bar {
+    top: .5rem;
+    background: var(--navy);
+    color: #fff;
+    border-radius: .6rem;
+    padding: .75rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.exam-bar h1 { font-family: var(--font-serif); }
+.exam-bar small { color: rgba(255, 255, 255, .7); }
+.exam-timer { display: flex; align-items: baseline; gap: .7rem; }
+.timer-label { color: rgba(255, 255, 255, .7); font-size: .95rem; }
+#timer-text {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.exam-timer.timer-warning #timer-text { color: #ffc857; }   /* less than 5 minutes */
+.exam-timer.timer-danger #timer-text  { color: #ff9b94; }   /* less than 1 minute  */
+
+.question-card { scroll-margin-top: 6rem; }
+.question-meta { color: var(--muted); font-weight: 600; font-size: .9rem; margin-bottom: .4rem; }
+.question-text {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    white-space: pre-line;        /* keep line breaks typed by the admin */
+    overflow-wrap: anywhere;      /* very long words never break the layout */
+}
+
+/* Answer choices: the whole row is clickable */
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem .9rem;
+    margin-bottom: .5rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: #fff;
+    cursor: pointer;
+}
+.option-item:hover { background: var(--paper); }
+.option-item:has(input:checked) { background: var(--blue-soft); border-color: var(--navy); }
+.option-item input { margin: 0; flex-shrink: 0; width: 1.2em; height: 1.2em; }
+.option-item .form-check-input { border-color: #7d8aa0; }   /* darker border: easier to see */
+.option-letter { font-weight: 700; color: var(--navy); min-width: 1.1rem; }
+.option-item span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* Question navigation panel */
+.question-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: .4rem; }
+.q-btn {
+    display: block;
+    text-align: center;
+    padding: .35rem 0;
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+}
+.q-btn:hover { border-color: var(--navy); color: var(--navy); }
+.q-btn.answered { background: var(--navy); border-color: var(--navy); color: #fff; }
+.q-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.legend { display: flex; gap: 1rem; }
+.legend-box {
+    display: inline-block;
+    width: .85rem;
+    height: .85rem;
+    border: 1px solid var(--line);
+    border-radius: .2rem;
+    background: #fff;
+    vertical-align: -.1rem;
+}
+.legend-answered { background: var(--navy); border-color: var(--navy); }
+
+/* Phones: a smaller timer bar leaves more room for the questions */
+@media (max-width: 575.98px) {
+    .exam-bar { padding: .6rem .9rem; gap: .5rem; }
+    .exam-bar small { display: none; }
+    #timer-text { font-size: 1.9rem; }
+}
+
+@media (min-width: 992px) {
+    .nav-panel   { position: sticky; top: 6rem; }
+    .form-sticky { position: sticky; top: 1rem; }
+}
+
+/* ---------- Admin question list ---------- */
+.admin-option { padding: .2rem 0; overflow-wrap: anywhere; }
+.admin-option.is-correct { color: #146c43; }
