@@ -1,15 +1,11 @@
 <?php
-// Small helper functions used by many pages.
 
-// Extra seconds allowed after the timer ends (the browser needs a moment to send the form).
 define('GRACE_SECONDS', 30);
 
-// Escape text before printing it in HTML. This prevents XSS attacks.
 function e($text) {
     return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
 }
 
-// Go to another page of the project, e.g. redirect('/login.php'), then stop the script.
 function redirect($path) {
     header('Location: ' . BASE_URL . $path);
     exit;
@@ -24,21 +20,19 @@ function post_value($name, $trim = true) {
     return $trim ? trim($value) : $value;
 }
 
-// Flash messages are shown once, on the next page that is opened.
 function set_flash($type, $message) {
     $_SESSION['flash'] = ['type' => $type, 'message' => $message];
 }
 
 function show_flash() {
     if (isset($_SESSION['flash'])) {
-        $type    = e($_SESSION['flash']['type']);      // success, danger, warning, info
+        $type    = e($_SESSION['flash']['type']);      
         $message = e($_SESSION['flash']['message']);
         echo '<div class="alert alert-' . $type . '" role="alert">' . $message . '</div>';
         unset($_SESSION['flash']);
     }
 }
 
-// Percentage with one decimal, e.g. percentage(7, 10) gives 70
 function percentage($score, $total) {
     if ($total <= 0) {
         return 0;
@@ -46,12 +40,10 @@ function percentage($score, $total) {
     return round(($score / $total) * 100, 1);
 }
 
-// plural(1, 'minute') gives "1 minute", plural(5, 'minute') gives "5 minutes"
 function plural($count, $word) {
     return $count . ' ' . $word . ($count == 1 ? '' : 's');
 }
 
-// Show a date like "05 Jan 2027, 14:30"
 function format_date($datetime) {
     if (!$datetime) {
         return '-';
@@ -59,14 +51,11 @@ function format_date($datetime) {
     return date('d M Y, H:i', strtotime($datetime));
 }
 
-// How many seconds are left? A negative number means the time is over.
-// This is calculated from the start time stored in the database.
 function seconds_left($started_at, $duration_minutes) {
     $end_time = strtotime($started_at) + ($duration_minutes * 60);
     return $end_time - time();
 }
 
-// Colored badge for an attempt status
 function status_badge($status) {
     if ($status === 'submitted') {
         return '<span class="badge text-bg-success">Submitted</span>';

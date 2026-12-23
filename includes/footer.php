@@ -5,7 +5,6 @@ if (!isset($no_navbar)) { $no_navbar = false; }
 ?>
 <?php if (!$no_navbar): ?>
 </main>
-<footer class="app-footer text-center small py-3">Online Exam System &ndash; Web Development practical project</footer>
 <?php endif; ?>
 <script src="<?= BASE_URL ?>/assets/js/bootstrap.bundle.min.js"></script>
 <script src="<?= BASE_URL ?>/assets/js/main.js"></script>

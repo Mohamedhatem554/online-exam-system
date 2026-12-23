@@ -1,18 +1,11 @@
 <?php
-// ---------------------------------------------------------------
-// Database settings (XAMPP defaults: user "root" with NO password)
-// ---------------------------------------------------------------
 $db_host = 'localhost';
 $db_name = 'online_exam_system';
 $db_user = 'root';
 $db_pass = '';
 
-// Folder name of the project inside htdocs. It is used to build every link.
-// If you rename the folder, change this value too.
 define('BASE_URL', '/online-exam-system');
 
-// Time zone used for exam start and end times.
-// Change it to your own zone if you like, e.g. 'Africa/Cairo' or 'Europe/London'.
 date_default_timezone_set('Africa/Cairo');
 
 // If an unexpected error happens, show a simple message instead of technical details.
